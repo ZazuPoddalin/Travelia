@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Путешествия</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9fafb;
+    color: #333;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #4a90e2;
+  }
+
+  .social-icons a {
+    margin-left: 15px;
+    color: #4a90e2;
+    font-size: 20px;
+    text-decoration: none;
+  }
+
+  .social-icons a:hover {
+    color: #2c7be5;
+  }
+
+  .search-container {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  }
+  #searchInput {
+    padding: 12px 20px;
+    border: 2px solid #4a90e2;
+    border-radius: 25px;
+    outline: none;
+    width: 250px;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+  #searchInput:focus {
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.5);
+  }
+  .search-button {
+    margin-left: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: #4a90e2;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  .search-button:hover {
+    background-color: #2c7be5;
+  }
+
+  .main-image {
+    width: 100%;
+    height: 500px;
+    background-image: url('image/back.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  h2.popular-title {
+    text-align: center;
+    font-size: 32px;
+    margin: 40px 0 20px;
+    color: #00695c;
+  }
+
+  .cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .card {
+    background-color: #fff;
+    border-radius: 15px;
+    width: 280px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .card-content {
+    padding: 15px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: #00796b;
+    cursor: pointer;
+  }
+  .card h3:hover {
+    text-decoration: underline;
+  }
+  .card p {
+    font-size: 14px;
+    color: #555;
+  }
+
+  #reviews {
+    padding: 40px 0;
+    background: #f7f7f7;
+  }
+  #reviews h2 {
+    text-align: center;
+    color: #12766c;
+  }
+  #reviews div {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  #reviews div div {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 220px;
+    box-shadow: 0 2px 6px #cdd7df25;
+  }
+
+  #contacts {
+    padding: 40px 0;
+  }
+  #contacts h2 {
+    text-align: center;
+    color: #12766c;
+  }
+  #contacts div {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #eafbf9;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 6px #cdd7df25;
+  }
+  #contacts form {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #contacts input {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1 style="margin:0;">Travel World</h1>
+    <!-- можно добавить соц. иконки сюда -->
+  </div>
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Куда хотите поехать?" />
+    <button class="search-button" onclick="performSearch()">Поиск</button>
+  </div>
+</header>
+
+<!-- Карта или изображение -->
+<div class="main-image"></div>
+
+<h2 class="popular-title">Популярные направления</h2>
+<section class="cards">
+  <div class="card">
+    <img src="image/Paris.jpg" alt="Париж" />
+    <div class="card-content">
+      <!-- Название города с кликом -->
+      <h3 style="cursor:pointer;" onclick="window.open('https://ru.wikipedia.org/wiki/Париж', '_blank')">Париж</h3>
+      <p>Очаровательная столица Франции с красивыми улицами и музеями.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="image/Rome.jpg" alt="Рим" />
+    <div class="card-content">
+      <h3 style="cursor:pointer;" onclick="window.open('https://ru.wikipedia.org/wiki/Рим', '_blank')">Рим</h3>
+      <p>Исторический город с древними памятниками и вкусной едой.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="image/NY.jpg" alt="Нью-Йорк" />
+    <div class="card-content">
+      <h3 style="cursor:pointer;" onclick="window.open('https://ru.wikipedia.org/wiki/Нью-Йорк_City', '_blank')">Нью-Йорк</h3>
+      <p>Город мечты с небоскребами и яркой атмосферой.</p>
+    </div>
+  </div>
+</section>
+
+<div id="reviews" style="padding:40px 0;">
+  <h2 style="text-align:center;">Отзывы</h2>
+  <div>
+    <div>
+      <b>Мария:</b> <br>
+      Всё понравилось! Очень удобно, советую друзьям.
+    </div>
+    <div>
+      <b>Дмитрий:</b> <br>
+      Классный сайт для планирования путешествий.
+    </div>
+  </div>
+</div>
+
+<div id="contacts" style="padding:40px 0;">
+  <h2 style="text-align:center;">Контакты</h2>
+  <div>
+    <div>
+      <b>Email:</b> travel@example.com <br>
+      <b>Телефон:</b> +7 (900) 123-45-67
+    </div>
+    <form>
+      <input type="text" placeholder="Ваше имя" required />
+      <input type="email" placeholder="Ваш email" required />
+      <textarea placeholder="Ваше сообщение" rows="4" style="padding:8px; border-radius:5px; border:1px solid #ccc; resize:none;"></textarea>
+      <button type="submit" style="margin-top:10px; padding:10px 20px; border:none; border-radius:5px; background:#4a90e2; color:#fff;">Отправить</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Обработка поиска
+function performSearch() {
+  const input = document.getElementById('searchInput');
+  const query = input.value.trim();
+  if (query) {
+    const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+    window.open(url, '_blank');
+  } else {
+    alert('Пожалуйста, введите запрос для поиска.');
+  }
+}
+</script>
+
+</body>
+</html>
